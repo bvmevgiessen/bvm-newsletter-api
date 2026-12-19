@@ -1,0 +1,5 @@
+{
+  "name": "BVM Newsletter API",
+  "description": "Backend API for the BVM e.V. Gießen quarterly newsletter, PDF generation, and double-opt-in subscriber mailing.",
+  "requestFramePermissions": []
+}
