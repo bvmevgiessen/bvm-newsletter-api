@@ -1,21 +1,30 @@
-# --- BVM Newsletter Backend ------------------------------------------------
+# --- BVM Newsletter API (Node.js 22 / TypeScript) -------------------------
 # Works on Render, Railway, Fly.io, or any Docker host.
-FROM python:3.11-slim
-
-# Liberation fonts are used by the PDF generator for headings/body text.
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends fonts-liberation \
-    && rm -rf /var/lib/apt/lists/*
+FROM node:22-slim AS builder
 
 WORKDIR /app
 
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+COPY package.json package-lock.json* ./
+RUN npm ci
 
-COPY . .
+COPY tsconfig.json server.ts ./
+COPY lib ./lib
+COPY models ./models
+COPY routers ./routers
 
-# Hosts inject $PORT; default to 8001 for local runs.
-ENV PORT=8001
-EXPOSE 8001
+RUN npm run build
 
-CMD ["sh", "-c", "uvicorn server:app --host 0.0.0.0 --port ${PORT:-8001}"]
+FROM node:22-slim AS runner
+
+WORKDIR /app
+ENV NODE_ENV=production
+ENV PORT=3000
+
+COPY package.json package-lock.json* ./
+RUN npm ci --omit=dev && npm cache clean --force
+
+COPY --from=builder /app/dist ./dist
+
+EXPOSE 3000
+
+CMD ["node", "dist/server.js"]
