@@ -30,7 +30,7 @@ services:
       - key: SENDER_EMAIL
         value: newsletter@bvm-ev.de
       - key: SENDER_NAME
-        value: BVM e.V. Gießen
+        value: BVM e.V.
       - key: NEWSLETTER_SOURCE_BASE
         value: https://raw.githubusercontent.com/bvmevgiessen/bvm-ev-web/main
       - key: MONGO_URL

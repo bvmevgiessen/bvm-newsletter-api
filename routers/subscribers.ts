@@ -46,7 +46,7 @@ async function sendConfirmation(email: string, token: string): Promise<[boolean,
   const html = mailer.confirmationHtml(publicUrl(`/api/newsletter/confirm?token=${encodeURIComponent(token)}`));
   return mailer.sendMail(
     email,
-    'Bitte bestätige deine Newsletter-Anmeldung — BVM e.V. Gießen',
+    'Bitte bestätige deine Newsletter-Anmeldung — BVM e.V.',
     html
   );
 }

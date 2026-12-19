@@ -122,7 +122,7 @@ function drawInnerChrome(doc: PDFKit.PDFDocument, innerPageNum: number): void {
 
   // Header labels
   doc.font('Helvetica-Bold').fontSize(7.6).fillColor(MUTED);
-  doc.text('BVM e.V. GIESSEN — QUARTALS-NEWSLETTER', MARGIN, 9 * MM, {
+  doc.text('BVM e.V. — QUARTALS-NEWSLETTER', MARGIN, 9 * MM, {
     width: CONTENT_W / 2,
     lineBreak: false,
   });
@@ -133,9 +133,9 @@ function drawInnerChrome(doc: PDFKit.PDFDocument, innerPageNum: number): void {
   });
 
   // Footer labels
-  doc.font('Helvetica').fontSize(7.6).fillColor(MUTED);
-  doc.text('Kontakt: bvmevgiessen@gmail.com', MARGIN, PAGE_H - 12 * MM, {
-    width: CONTENT_W / 2,
+  doc.font('Helvetica').fontSize(7.4).fillColor(MUTED);
+  doc.text('giessen@bvm-ev.de  ·  wetzlar@bvm-ev.de', MARGIN, PAGE_H - 12 * MM, {
+    width: CONTENT_W * 0.65,
     lineBreak: false,
   });
   doc.font('Helvetica-Bold').fontSize(8.4).fillColor(TERRACOTTA);
@@ -310,27 +310,40 @@ function drawEntryCard(
 }
 
 function drawFooterBlock(doc: PDFKit.PDFDocument, y: number): number {
-  const colW = CONTENT_W / 3;
-  const h = 66;
+  const colWidths = [CONTENT_W * 0.27, CONTENT_W * 0.355, CONTENT_W * 0.375];
+  const h = 84;
   doc.save();
   doc.rect(MARGIN, y, CONTENT_W, h).fill(FOREST);
 
   const cols: Array<[string, string]> = [
-    ['BVM e.V. Gießen', 'Bund der Vereine für\nMultikulturelles Miteinander\nMittelhessen'],
-    ['Kontakt', 'bvmevgiessen@gmail.com\nbvm-ev.de\nGießen, Hessen'],
-    ['Mitmachen', 'Events: /events.html\nBlog: /blog.html\nNewsletter: /newsletter'],
+    [
+      'BVM e.V.',
+      'Bildung und Verständigung\nMittelhessen e.V. (BVM e.V.)\nbvm-ev.de\nGießen & Wetzlar, Hessen',
+    ],
+    [
+      'Standorte & Verwaltung',
+      'Gießen: giessen@bvm-ev.de\nWetzlar: wetzlar@bvm-ev.de\nVorstand: vorstand@bvm-ev.de\nBuchhaltung: buchhaltung@bvm-ev.de',
+    ],
+    [
+      'Unsere Plattformen',
+      'Dialog GI: dialog.giessen@bvm-ev.de\nDialog WZ: dialog.wetzlar@bvm-ev.de\nIntegration: integration@bvm-ev.de\nJugend: jugend@bvm-ev.de',
+    ],
   ];
 
+  let curX = MARGIN;
   cols.forEach(([head, body], idx) => {
-    const x = MARGIN + idx * colW + 10;
-    doc.font('Helvetica-Bold').fontSize(10.5).fillColor('#FFFFFF').text(head, x, y + 12, {
-      width: colW - 20,
+    const colW = colWidths[idx];
+    const x = curX + 9;
+    doc.font('Helvetica-Bold').fontSize(9.5).fillColor('#FFFFFF').text(head, x, y + 11, {
+      width: colW - 14,
+      lineBreak: false,
     });
     doc
       .font('Helvetica')
-      .fontSize(8.6)
+      .fontSize(7.6)
       .fillColor('#CFE3D8')
-      .text(body, x, y + 27, { width: colW - 20, lineGap: 2 });
+      .text(body, x, y + 26, { width: colW - 12, lineGap: 3 });
+    curX += colW;
   });
   doc.restore();
   return y + h;
@@ -353,7 +366,7 @@ export async function buildPdf(
     margin: 0,
     info: {
       Title: newsletter.issue_title || 'BVM Newsletter',
-      Author: 'BVM e.V. Gießen',
+      Author: 'Bildung und Verständigung Mittelhessen e.V. (BVM e.V.)',
       Subject: 'Quartals-Newsletter',
     },
   });
@@ -383,7 +396,7 @@ export async function buildPdf(
     .font('Helvetica-Bold')
     .fontSize(11)
     .fillColor('#FFFFFF')
-    .text('BVM e.V. GIESSEN   •   QUARTALS-NEWSLETTER', MARGIN, coverY, {
+    .text('BVM e.V.   •   QUARTALS-NEWSLETTER', MARGIN, coverY, {
       width: CONTENT_W,
       align: 'center',
     });
@@ -466,7 +479,7 @@ export async function buildPdf(
     .font('Times-Italic')
     .fontSize(10.5)
     .fillColor(TERRACOTTA)
-    .text('Herzlich, Ihre Redaktion — BVM e.V. Gießen', MARGIN, state.y);
+    .text('Herzlich, Ihre Redaktion — BVM e.V.', MARGIN, state.y);
   state.y += 28;
 
   // --- 3. Events -----------------------------------------------------------
@@ -577,7 +590,7 @@ export async function buildPdf(
   }
 
   state.y += 24;
-  if (state.y + 70 > PAGE_H - 14 * MM) {
+  if (state.y + 88 > PAGE_H - 14 * MM) {
     startNewPage();
   }
   drawFooterBlock(doc, state.y);

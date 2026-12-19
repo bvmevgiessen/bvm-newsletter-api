@@ -9,7 +9,7 @@ const AMBER = '#d97706';
 const CREAM = '#faf8f5';
 
 export function sender(): string {
-  const name = process.env.SENDER_NAME || 'BVM e.V. Gießen';
+  const name = process.env.SENDER_NAME || 'BVM e.V.';
   const addr = process.env.SENDER_EMAIL || 'onboarding@resend.dev';
   return `${name} <${addr}>`;
 }
@@ -53,7 +53,7 @@ function header(title: string, subtitle: string): string {
   return `
 <tr><td style="background-color:${TERRACOTTA};padding:32px 32px 26px 32px;">
   <p style="margin:0 0 10px 0;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#ffe3d2;">
-    BVM e.V. Gie&szlig;en &middot; Quartals-Newsletter</p>
+    BVM e.V. &middot; Quartals-Newsletter</p>
   <h1 style="margin:0;font-family:Georgia,serif;font-size:28px;line-height:34px;color:#ffffff;">
     ${esc(title)}</h1>
   <p style="margin:8px 0 0 0;font-family:Georgia,serif;font-style:italic;font-size:15px;color:#fde7d9;">
@@ -64,17 +64,34 @@ function header(title: string, subtitle: string): string {
 
 function footer(unsubscribeUrl = ''): string {
   const unsub = unsubscribeUrl
-    ? `<p style="margin:12px 0 0 0;font-size:11px;color:#9fc3b3;">Newsletter nicht mehr erhalten? <a href="${esc(unsubscribeUrl)}" style="color:#ffc78f;">Hier abmelden</a>.</p>`
+    ? `<p style="margin:14px 0 0 0;font-size:11px;color:#9fc3b3;">Newsletter nicht mehr erhalten? <a href="${esc(unsubscribeUrl)}" style="color:#ffc78f;">Hier abmelden</a>.</p>`
     : '';
+  const linkStyle = 'color:#ffc78f;text-decoration:none;';
   return `
 <tr><td style="background-color:${FOREST};padding:28px 32px;">
-  <p style="margin:0;font-family:Georgia,serif;font-size:17px;color:#ffffff;">BVM e.V. Gie&szlig;en</p>
-  <p style="margin:8px 0 0 0;font-size:13px;line-height:20px;color:#cfe3d8;">
-    Bund der Vereine f&uuml;r Multikulturelles Miteinander<br>
-    Gie&szlig;en, Hessen &middot;
-    <a href="mailto:bvmevgiessen@gmail.com" style="color:#ffc78f;text-decoration:none;">bvmevgiessen@gmail.com</a><br>
-    <a href="https://bvm-ev.de" style="color:#ffc78f;text-decoration:none;">bvm-ev.de</a>
+  <p style="margin:0;font-family:Georgia,serif;font-size:17px;color:#ffffff;">Bildung und Verst&auml;ndigung Mittelhessen e.V. (BVM e.V.)</p>
+  <p style="margin:6px 0 14px 0;font-size:13px;line-height:19px;color:#cfe3d8;">
+    Gie&szlig;en &amp; Wetzlar, Hessen &middot;
+    <a href="https://bvm-ev.de" style="${linkStyle}">bvm-ev.de</a>
   </p>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-size:12px;line-height:19px;color:#cfe3d8;">
+    <tr>
+      <td width="50%" valign="top" style="padding:0 10px 8px 0;">
+        <strong style="color:#ffffff;">Standorte &amp; Verwaltung</strong><br>
+        Gie&szlig;en: <a href="mailto:giessen@bvm-ev.de" style="${linkStyle}">giessen@bvm-ev.de</a><br>
+        Wetzlar: <a href="mailto:wetzlar@bvm-ev.de" style="${linkStyle}">wetzlar@bvm-ev.de</a><br>
+        Vorstand: <a href="mailto:vorstand@bvm-ev.de" style="${linkStyle}">vorstand@bvm-ev.de</a><br>
+        Buchhaltung: <a href="mailto:buchhaltung@bvm-ev.de" style="${linkStyle}">buchhaltung@bvm-ev.de</a>
+      </td>
+      <td width="50%" valign="top" style="padding:0 0 8px 10px;">
+        <strong style="color:#ffffff;">Unsere Plattformen</strong><br>
+        Dialog Gie&szlig;en: <a href="mailto:dialog.giessen@bvm-ev.de" style="${linkStyle}">dialog.giessen@bvm-ev.de</a><br>
+        Dialog Wetzlar: <a href="mailto:dialog.wetzlar@bvm-ev.de" style="${linkStyle}">dialog.wetzlar@bvm-ev.de</a><br>
+        Integration: <a href="mailto:integration@bvm-ev.de" style="${linkStyle}">integration@bvm-ev.de</a><br>
+        Jugend: <a href="mailto:jugend@bvm-ev.de" style="${linkStyle}">jugend@bvm-ev.de</a>
+      </td>
+    </tr>
+  </table>
   ${unsub}
 </td></tr>`;
 }
@@ -109,7 +126,10 @@ export function confirmationHtml(confirmUrl: string): string {
   </p>
 </td></tr>` +
     footer();
-  return shell(inner, 'Bitte bestätige deine Newsletter-Anmeldung bei BVM e.V. Gießen');
+  return shell(
+    inner,
+    'Bitte bestätige deine Newsletter-Anmeldung bei Bildung und Verständigung Mittelhessen e.V. (BVM e.V.)'
+  );
 }
 
 function itemRows(items: NewsletterItem[], accent: string, limit = 4): string {
